@@ -1,0 +1,88 @@
+/* Tech stack grouping styles */
+.stack-group {
+  margin: 32px 0 0 0;
+}
+.stack-group h3 {
+  margin: 18px 0 8px 0;
+  font-size: 1.1em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.stack-list {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 1em;
+}
+.stack-list li {
+  margin-bottom: 2px;
+}
+:root{
+  --bg: #ffffff;
+  --text: #33393f;
+  --muted: #6b7280;
+  --accent: #0f172a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.topnav{border-bottom:1px solid #f1f1f1}
+.container{max-width:900px;margin:0 auto;padding:28px 20px}
+.nav-container{display:flex;align-items:center}
+nav{display:flex;gap:18px;justify-content:flex-start}
+nav a{color:var(--text);text-decoration:none;font-weight:600}
+
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 20px}
+.avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+.title{margin:18px 0 6px;font-size:28px}
+.subtitle{margin:0;color:var(--muted);font-weight:600}
+.bio{max-width:640px;color:var(--muted);line-height:1.5;margin-top:14px}
+
+section h2{margin-top:24px;margin-bottom:12px;font-size:20px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.project-card{border:1px solid #f1f1f1;padding:16px;border-radius:10px;background:#fff}
+.project-card h3{margin:0 0 6px}
+.project-card p{margin:0 0 12px;color:var(--muted)}
+.tech-icons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 10px 0;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+.tech-icons img {
+  width: inherit;
+  height: 26px;
+  object-fit: contain;
+  filter: grayscale(0.2) brightness(0.95);
+  opacity: 0.85;
+  transition: filter 0.2s, opacity 0.2s;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.tech-icons img:hover {
+  filter: none;
+  opacity: 1;
+}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:#111827;color:#fff;text-decoration:none;font-size:14px}
+
+#github-repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.repo{border:1px solid #f1f1f1;padding:12px;border-radius:8px}
+.repo a{font-weight:600;color:var(--accent);text-decoration:none}
+.repo p{margin:6px 0;color:var(--muted);font-size:14px}
+
+@media (min-width:900px){
+  .container{padding:40px}
+}

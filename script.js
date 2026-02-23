@@ -1,0 +1,31 @@
+// Simple GitHub repo fetcher. Edit the data-username on #github in index.html
+(function(){
+  const githubSection = document.getElementById('github');
+  if(!githubSection) return;
+  const username = githubSection.dataset.username;
+  const out = document.getElementById('github-repos');
+
+  async function fetchRepos(){
+    try{
+      const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=8`);
+      if(!res.ok) throw new Error('Failed to fetch');
+      const repos = await res.json();
+      if(!repos || repos.length===0){ out.textContent = 'No public repos found.'; return }
+      out.innerHTML = '';
+      repos.forEach(r=>{
+        const el = document.createElement('div'); el.className='repo';
+        el.innerHTML = `
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer">${r.name}</a>
+          <p>${r.description || ''}</p>
+          <div style="color:var(--muted);font-size:13px">★ ${r.stargazers_count} • ${r.language || ''}</div>
+        `;
+        out.appendChild(el);
+      })
+    }catch(e){
+      out.textContent = 'Unable to load GitHub repos.'
+      console.error(e)
+    }
+  }
+
+  fetchRepos();
+})();
