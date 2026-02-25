@@ -5,8 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Developer Portfolio — Chris MacFarlane</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="./assets/images/favIcon.ico" />
+
 </head>
 <body>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    <div class="social-links">
+      <a href="https://github.com/chrisbmac" target="_blank" rel="noopener" aria-label="GitHub">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" />
+      </a>
+      <a href="https://www.linkedin.com/in/chris-macfarlane-4170a8148/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" />
+      </a>
+      <a href="https://app.daily.dev/chrismacfarlane" target="_blank" rel="noopener" aria-label="Daily.dev">
+        <img src="svg/daily.dev - main.svg" alt="Daily.dev" />
+      </a>
+    </div>
   <header class="topnav">
     <div class="container nav-container">
       <nav>
@@ -19,7 +33,7 @@
 
   <main class="container">
     <section id="home" class="center">
-      <img class="avatar" src="https://via.placeholder.com/200" alt="Profile picture">
+      <img class="avatar" src="./assets/images/logo160x160.webp" alt="Profile picture">
       <h1 class="title">Chris MacFarlane</h1>
       <p class="subtitle">Developer • Problem Solver</p>
       <p class="bio">I’ve had the opportunity to work with clients like Apple, CNN, and IBM on a diverse set of projects — OTT streaming applications across various platforms, full‑stack order‑tracking and QuickBooks‑integrated systems, and real‑time 3D online games built in Unity. I enjoy tackling complex technical challenges and delivering polished, scalable solutions.</p>
@@ -131,6 +145,30 @@
             Delivered a smooth shopping experience for both iOS and Android users.
           </p>
         </article>
+        <article class="project-card">
+          <h3>Online PVP CS Style FPS</h3>
+          <div class="tech-icons">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" title="C#" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" alt="Unity" title="Unity" />
+          </div>
+          <p>
+            Something my brother, father and I have imagined doing is to create an online multiplayer first‑person shooter game in the style of Counter‑Strike.<br><br>
+            We’ve built a prototype in Unity using C#, and are currently working on implementing core gameplay mechanics, networked multiplayer functionality, and polished level design.<br><br>
+            It’s been a fun passion project that allows us to explore game development together.
+          </p>
+        </article>
+        <article class="project-card">
+          <h3>Online Go Kart Battle PVP</h3>
+          <div class="tech-icons">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" title="C#" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" alt="Unity" title="Unity" />
+          </div>
+          <p>
+            Another fun project my brother father and I have been working on is an online multiplayer kart racing game with battle mechanics.<br><br>
+            We’re building it in Unity using C#, and are currently focused on implementing tight racing controls, fun power‑up mechanics, and smooth networked multiplayer gameplay with Mirror networking, Steamworks and FizzySteamworks.<br><br>
+            It’s been a great way for us to learn more about game development and have fun creating something together.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -141,5 +179,12 @@
   </main>
 
   <script src="script.js"></script>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2026 Chris MacFarlane · Posts licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
+    </div>
+  </footer>
 </body>
 </html>

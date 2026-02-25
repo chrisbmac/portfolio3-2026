@@ -1,3 +1,22 @@
+(function(){
+  // Theme toggle logic
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    function setTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      btn.textContent = dark ? '☀️' : '🌙';
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e){}
+    }
+    // Initial
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = 'light';
+    try { theme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light'); } catch(e){}
+    setTheme(theme === 'dark');
+    btn.addEventListener('click', () => {
+      setTheme(!document.body.classList.contains('dark'));
+    });
+  }
+})();
 // Simple GitHub repo fetcher. Edit the data-username on #github in index.html
 (function(){
   const githubSection = document.getElementById('github');
