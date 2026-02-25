@@ -1,4 +1,26 @@
 (function(){
+  // Trailing blob cursor effect
+  const blob = document.getElementById('cursor-blob');
+  if (blob) {
+    let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+    let blobX = mouseX, blobY = mouseY;
+    const speed = 0.18;
+    function animate() {
+      blobX += (mouseX - blobX) * speed;
+      blobY += (mouseY - blobY) * speed;
+      blob.style.left = blobX + 'px';
+      blob.style.top = blobY + 'px';
+      requestAnimationFrame(animate);
+    }
+    animate();
+    window.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    // No grow effect for subtle dot
+  }
+})();
+(function(){
   // Theme toggle logic
   const btn = document.getElementById('theme-toggle');
   if (btn) {
