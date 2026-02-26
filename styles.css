@@ -219,3 +219,12 @@ section h2{margin-top:24px;margin-bottom:12px;font-size:20px}
 @media (min-width:900px){
   .container{padding:40px}
 }
+
+/* Consistent section spacing */
+.center,
+#tech-stack,
+#projects,
+#github {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
