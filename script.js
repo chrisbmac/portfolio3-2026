@@ -24,19 +24,32 @@
   // Theme toggle logic
   const btn = document.getElementById('theme-toggle');
   if (btn) {
-    function setTheme(dark) {
+    function setTheme(dark, save=true) {
       document.body.classList.toggle('dark', dark);
       btn.textContent = dark ? '☀️' : '🌙';
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e){}
+      if (save) {
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e){}
+      }
     }
-    // Initial
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    let theme = 'light';
-    try { theme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light'); } catch(e){}
-    setTheme(theme === 'dark');
+    // Initial: match system preference unless user has set theme
+    let theme = null;
+    try { theme = localStorage.getItem('theme'); } catch(e){}
+    if (theme === null) {
+      // No user override, use system preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark, false);
+    } else {
+      setTheme(theme === 'dark', false);
+    }
     btn.addEventListener('click', () => {
       setTheme(!document.body.classList.contains('dark'));
     });
+    // Listen for system changes if no user override
+    if (theme === null) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        setTheme(e.matches, false);
+      });
+    }
   }
 })();
 // Simple GitHub repo fetcher. Edit the data-username on #github in index.html
