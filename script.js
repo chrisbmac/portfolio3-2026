@@ -1,4 +1,17 @@
 (function(){
+  // Tech pill twitch animation on hover only
+  function twitchPill(pill) {
+    pill.classList.remove('twitch');
+    void pill.offsetWidth;
+    pill.classList.add('twitch');
+  }
+  document.addEventListener('mouseover', e => {
+    if (e.target.classList && e.target.classList.contains('tech-pill')) {
+      twitchPill(e.target);
+    }
+  });
+})();
+(function(){
   // Trailing blob cursor effect
   const blob = document.getElementById('cursor-blob');
   if (blob) {
